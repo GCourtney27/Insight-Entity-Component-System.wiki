@@ -13,3 +13,13 @@ Actors are little more than id representing a larger collection of components. T
 Add the actor it belongs to as well as any parameters the component's constructor will need. </br>
 Removing components can be done as: </br>
 `MyWorld.RemoveComponentbyId<MyComponent>(pComp->GetId());`
+
+# Systems
+Actors do not directly access components for iteration or modification. Instead, Systems iterate on them. The components themselves have no state, they are just data that is consumed by the system. Thus, systems are an essential part of any entity-component system. Creating one in Insight ECS can be done like: </br>
+`MySystem Sys(MyWorld);` </br>
+To execute the system simply call `Sys.Execute();` Typically this is done once per frame in a game context. </br>
+For the best performance, it is recommended you use range-based `for` loops inside `.Execute()` as this will allow the ECS to cache data more effectively. For instance, in a Mesh processing system, you might have something like this in `.Execute()` <br/>
+`
+auto& Components = GetRawComponentData();
+for(Comp : Components) { SendToGPU(Comp.VertexBuffer); }
+`
