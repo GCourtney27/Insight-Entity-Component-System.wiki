@@ -1,3 +1,6 @@
+# Including the ECS
+Insight ECS can be used with a single header. Simply `#include "ECS/ECS.h"`. No other libraries need to be linked or compiled.
+
 # The World
 The world is the heart of Insight ECS. It holds maps containing the raw data for each component type in the application. With this, you will need a world to create and destroy components. Creating one is simple: <br/>
 `ECS::World MyWorld;` <br/>
