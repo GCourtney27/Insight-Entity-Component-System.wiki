@@ -4,6 +4,7 @@ Insight ECS can be used with a single header. Simply `#include "ECS/ECS.h"`. No 
 # The World
 The world is the heart of Insight ECS. It holds maps containing the raw data for each component type in the application. With this, you will need a world to create and destroy components. Creating one is simple: <br/>
 `ECS::World MyWorld;` <br/>
+Note: The world and all maps in it are cleaned up when it goes out of scope. <br/>
 
 # Actors
 Traditionally in an ECS, the term entity is used to describe a collection of components. This is true for Insight ECS, though the term "Actor" is used instead. To create an actor: <br/>
